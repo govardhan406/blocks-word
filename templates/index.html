@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d20">
+    <meta name="description" content="An interactive Blocks World planning and explanation-based learning project.">
+    <title>Blocks World AI · Planning &amp; Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Blocks World home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>BLOCKS<span class="brand-muted">.AI</span></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#simulator">Planner</a>
+        <a href="#learning">EBL</a>
+        <a href="#evaluation">Evaluation</a>
+      </nav>
+      <a class="nav-cta" href="#simulator">Open simulator <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> ARTIFICIAL INTELLIGENCE · RESEARCH PROJECT</div>
+          <h1>Solving Repeated Blocks World Problems Using <span>Explanation-Based Learning</span> Compared with Planning Without Learned Rules to Reduce Search Expansions</h1>
+          <p class="hero-subtitle">An AI-Based Planning and Learning System</p>
+          <p class="hero-description">Can a planner get better by remembering why a solution worked? Explore how learned rules guide search through the classic Blocks World.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#overview">Explore project <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#simulator"><span class="play-icon" aria-hidden="true">▶</span> Start simulation</a>
+          </div>
+          <div class="hero-meta"><span>MLA0102</span><span class="meta-divider"></span><span>Artificial Intelligence &amp; Expert Systems</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Animated example of blocks being rearranged">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-label label-current"><span class="status-dot"></span> INITIAL STATE</div>
+          <div class="visual-label label-goal">GOAL STATE <span>→</span></div>
+          <div class="scene">
+            <div class="stack stack-left">
+              <div class="cube cube-cube cube-cyan floating-block"><b>C</b><i></i></div>
+              <div class="cube cube-purple"><b>B</b><i></i></div>
+              <div class="cube cube-blue"><b>A</b><i></i></div>
+            </div>
+            <div class="transfer-arrow" aria-hidden="true"><span>↗</span></div>
+            <div class="stack stack-right">
+              <div class="cube cube-cyan"><b>C</b><i></i></div>
+              <div class="cube cube-blue"><b>A</b><i></i></div>
+              <div class="cube cube-purple"><b>B</b><i></i></div>
+            </div>
+            <div class="table-line"></div>
+          </div>
+          <div class="visual-footnote"><span class="mono">EBL RULE #01</span> <span>→</span> reuse a successful placement</div>
+          <div class="visual-glow"></div>
+        </div>
+        <div class="hero-index"><span>01</span><span class="index-line"></span><span>PLANNING THAT LEARNS</span></div>
+      </section>
+
+      <section class="ticker" aria-label="Project themes">
+        <div class="ticker-track"><span>STATE-SPACE SEARCH</span><b>✳</b><span>EXPLANATION-BASED LEARNING</span><b>✳</b><span>KNOWLEDGE REUSE</span><b>✳</b><span>SEARCH EXPANSIONS</span><b>✳</b><span>STATE-SPACE SEARCH</span><b>✳</b><span>EXPLANATION-BASED LEARNING</span></div>
+      </section>
+
+      <section class="section-shell section-block" id="overview">
+        <div class="section-heading">
+          <div><p class="eyebrow section-kicker">01 / THE PROJECT</p><h2>Make every solved problem<br><span>count toward the next.</span></h2></div>
+          <p class="section-intro">A Blocks World planner searches for a sequence of legal moves. With Explanation-Based Learning, it also inspects a successful plan, extracts a reusable rule, and applies that knowledge to later problems.</p>
+        </div>
+        <div class="concept-grid">
+          <article class="concept-card"><span class="card-number">01</span><div class="concept-icon icon-outline">▦</div><h3>Blocks World</h3><p>A compact planning domain: blocks sit on a table or on one another. Only a clear top block can be moved, and the robot hand holds one block at a time.</p><span class="card-foot">A CLASSIC AI TESTBED</span></article>
+          <article class="concept-card"><span class="card-number">02</span><div class="concept-icon icon-cyan">↗</div><h3>Repeated problem-solving</h3><p>Related tasks often share structure. A planner that starts from scratch repeats work; a learning planner can carry useful experience forward.</p><span class="card-foot">TRANSFER EXPERIENCE</span></article>
+          <article class="concept-card"><span class="card-number">03</span><div class="concept-icon icon-purple">✳</div><h3>Explanation-Based Learning</h3><p>EBL explains a successful action using its goal and preconditions, then generalizes that explanation into a rule that can guide future search.</p><span class="card-foot">LEARN A GENERAL RULE</span></article>
+          <article class="concept-card concept-card-highlight"><span class="card-number">04</span><div class="concept-icon icon-blue">⌁</div><h3>Fewer search expansions</h3><p>Learned rules prioritize promising legal actions. This implementation keeps BFS complete and optimal while measuring whether that guidance actually reduces expansions.</p><span class="card-foot">MEASURE, DON'T ASSUME</span></article>
+        </div>
+      </section>
+
+      <section class="statement-band">
+        <div class="statement-inner"><div class="statement-tag"><span class="pulse-dot"></span> PROBLEM STATEMENT</div><div class="statement-mark">“</div><p>Traditional planning algorithms solve each Blocks World problem independently, expanding many states even when similar problems have been solved before. This project investigates whether explanation-based rules can guide repeated search toward a solution with fewer expansions.</p><span class="statement-index">THE RESEARCH QUESTION</span></div>
+      </section>
+
+      <section class="section-shell section-block objectives-section">
+        <div class="section-heading">
+          <div><p class="eyebrow section-kicker">02 / WHAT WE SET OUT TO DO</p><h2>Six objectives.<br><span>One smarter planner.</span></h2></div>
+          <p class="section-intro">From a working symbolic planner to an evidence-based comparison of learned and unlearned search.</p>
+        </div>
+        <div class="objectives-grid">
+          <article><span>01</span><p>Implement the Blocks World planning domain and legal actions.</p></article>
+          <article><span>02</span><p>Apply EBL to learn from prior successful solutions.</p></article>
+          <article><span>03</span><p>Reuse generalized rules on repeated planning problems.</p></article>
+          <article><span>04</span><p>Measure search expansions and execution time.</p></article>
+          <article><span>05</span><p>Compare learned and unlearned planning fairly.</p></article>
+          <article><span>06</span><p>Improve efficiency through knowledge reuse.</p></article>
+        </div>
+      </section>
+
+      <section class="architecture-section section-block" id="architecture">
+        <div class="section-shell">
+          <div class="section-heading">
+            <div><p class="eyebrow section-kicker">03 / SYSTEM DESIGN</p><h2>From configuration<br><span>to comparison.</span></h2></div>
+            <p class="section-intro">A modular pipeline connects state input, search, rule learning, and transfer evaluation.</p>
+          </div>
+          <div class="architecture-flow" aria-label="System architecture diagram">
+            <div class="architecture-node"><small>01</small><span class="node-icon">▦</span><b>Input Blocks<br>Configuration</b></div><i class="flow-arrow">→</i>
+            <div class="architecture-node"><small>02</small><span class="node-icon">⌘</span><b>Planning<br>Domain</b></div><i class="flow-arrow">→</i>
+            <div class="architecture-node node-search"><small>03</small><span class="node-icon">⌕</span><b>Search<br>Algorithm</b><em>BFS</em></div><i class="flow-arrow">→</i>
+            <div class="architecture-node node-ebl"><small>04</small><span class="node-icon">✳</span><b>Explanation-Based<br>Learning</b></div><i class="flow-arrow">→</i>
+            <div class="architecture-node"><small>05</small><span class="node-icon">▤</span><b>Knowledge<br>Base</b></div><i class="flow-arrow">→</i>
+            <div class="architecture-node"><small>06</small><span class="node-icon">⟳</span><b>Transfer<br>Evaluation</b></div><i class="flow-arrow">→</i>
+            <div class="architecture-node node-result"><small>07</small><span class="node-icon">▥</span><b>Performance<br>Comparison</b></div>
+          </div>
+          <div class="architecture-caption"><span class="caption-line"></span><span>Learned rules feed back into the next planning cycle</span><span class="caption-line"></span></div>
+        </div>
+      </section>
+
+      <section class="section-shell section-block simulator-section" id="simulator">
+        <div class="section-heading">
+          <div><p class="eyebrow section-kicker">04 / INTERACTIVE PLANNING DOMAIN</p><h2>Build a problem.<br><span>Watch BFS solve it.</span></h2></div>
+          <p class="section-intro">Stacks are written bottom-to-top. Separate stacks with a vertical bar, for example <code>A B | C | D</code>.</p>
+        </div>
+        <div class="workspace-grid">
+          <div class="planner-panel panel">
+            <div class="panel-top"><span class="panel-title"><span class="live-dot"></span> CONFIGURE INITIAL AND GOAL STATES</span><button class="text-button" id="load-example">Load example ↻</button></div>
+            <label class="field-label" for="blocks-input">BLOCKS <span>Comma-separated names (A–D by default)</span></label>
+            <input id="blocks-input" class="text-input" value="A, B, C, D" autocomplete="off">
+            <p class="builder-hint">Drag a clear top block onto another stack or the table. On touch, tap a block, then tap its destination.</p>
+            <div class="configuration-fields">
+              <div><label class="field-label" for="initial-input">INITIAL CONFIGURATION</label><input id="initial-input" class="text-input mono-input" value="A B | C | D" autocomplete="off"><div class="state-preview" id="initial-preview" data-config="initial" role="group" aria-label="Initial stack preview"></div><button type="button" class="table-drop-zone" data-table-for="initial"><span>TABLE</span><small>Drop or tap here to start a new stack</small></button></div>
+              <div class="config-arrow" aria-hidden="true">→</div>
+              <div><label class="field-label" for="goal-input">GOAL CONFIGURATION</label><input id="goal-input" class="text-input mono-input" value="A B C | D" autocomplete="off"><div class="state-preview" id="goal-preview" data-config="goal" role="group" aria-label="Goal stack preview"></div><button type="button" class="table-drop-zone" data-table-for="goal"><span>TABLE</span><small>Drop or tap here to start a new stack</small></button></div>
+            </div>
+            <div class="action-legend"><span>LEGAL ACTIONS</span><i>PICK</i><i>PLACE</i><i>STACK</i><i>UNSTACK</i></div>
+            <div class="planner-actions">
+              <button class="button button-primary" id="solve-button">Solve with BFS <span>→</span></button>
+              <button class="button button-outline" id="guided-button">Solve with learned rules</button>
+              <button class="button button-learn" id="learn-button">✳ Solve &amp; learn</button>
+            </div>
+            <p class="inline-status" id="planner-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="plan-panel panel">
+            <div class="panel-top"><span class="panel-title">PLAN TRACE</span><span class="trace-badge" id="trace-badge">READY</span></div>
+            <div class="empty-plan" id="empty-plan"><div class="empty-orbit">⌕</div><h3>Your plan will appear here</h3><p>Configure a valid start and goal state, then run the planner.</p></div>
+            <div class="plan-output hidden" id="plan-output">
+              <div class="plan-stats" id="plan-stats"></div>
+              <ol class="plan-steps" id="plan-steps"></ol>
+            </div>
+          </div>
+        </div>
+        <div class="domain-note"><span class="note-icon">i</span><p><strong>Planner guarantee</strong> — The learned rules only reorder valid BFS successors. The planner remains complete and returns a shortest action-count plan; measured expansions may decrease, stay unchanged, or increase.</p></div>
+      </section>
+
+      <section class="learning-section section-block" id="learning">
+        <div class="section-shell">
+          <div class="section-heading">
+            <div><p class="eyebrow section-kicker">05 / EXPLANATION-BASED LEARNING</p><h2>A good plan is<br><span>more than an answer.</span></h2></div>
+            <p class="section-intro">After a successful plan, the system extracts goal-achieving final placements and generalizes them over block and goal-support variables.</p>
+          </div>
+          <div class="learning-grid">
+            <div class="learning-steps">
+              <article><span class="learn-step">01</span><div><h3>Analyze a successful solution</h3><p>Trace the planner's actions and identify placements that satisfy a required goal relation.</p></div></article>
+              <article><span class="learn-step">02</span><div><h3>Explain the action</h3><p>Record the reusable conditions: a block is held, the goal specifies its support, and a stack target is clear.</p></div></article>
+              <article><span class="learn-step">03</span><div><h3>Generalize and persist</h3><p>Store the variable-based rule in SQLite, independent of the particular block names in the training problem.</p></div></article>
+              <article><span class="learn-step">04</span><div><h3>Guide a new search</h3><p>On later tasks, matching rule actions are considered first; all other legal actions remain available to BFS.</p></div></article>
+            </div>
+            <div class="rulebook panel">
+              <div class="panel-top"><span class="panel-title">LEARNED KNOWLEDGE BASE</span><span class="trace-badge" id="rule-count-badge">0 RULES</span></div>
+              <div class="table-wrap"><table><thead><tr><th>RULE</th><th>GENERALIZED CONDITION</th><th>PRIORITY</th></tr></thead><tbody id="rules-body"><tr><td colspan="3" class="table-empty">Solve and learn from a problem to add a reusable rule.</td></tr></tbody></table></div>
+              <div class="knowledge-foot"><span class="knowledge-icon">▤</span><span>Persistent local knowledge base</span><span class="knowledge-status"><i></i> SQLITE</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell section-block evaluation-section" id="evaluation">
+        <div class="section-heading">
+          <div><p class="eyebrow section-kicker">06 / TRANSFER EVALUATION</p><h2>Does learning help<br><span>on the next problem?</span></h2></div>
+          <p class="section-intro">Compare real BFS runs on distinct configurations. Each task is first solved without rules, then with rules learned from earlier tasks in this run and the persistent knowledge base.</p>
+        </div>
+        <div class="evaluation-toolbar"><div><span class="live-dot"></span><span id="evaluation-label">4 transfer problems ready</span></div><button class="button button-primary" id="evaluate-button">Run transfer evaluation <span>→</span></button></div>
+        <p class="inline-status" id="evaluation-status" role="status" aria-live="polite"></p>
+        <div class="evaluation-results hidden" id="evaluation-results">
+          <div class="evaluation-summary" id="evaluation-summary"></div>
+          <div class="table-wrap evaluation-table-wrap"><table><thead><tr><th>PROBLEM</th><th>EXPANSIONS<br><small>NO EBL / WITH EBL</small></th><th>TIME (MS)<br><small>NO EBL / WITH EBL</small></th><th>PLAN STEPS<br><small>NO EBL / WITH EBL</small></th><th>REDUCTION</th><th>RULE FIRES</th></tr></thead><tbody id="evaluation-body"></tbody></table></div>
+          <div class="chart-panel panel"><div class="panel-top"><span class="panel-title">EXPANSIONS BY PROBLEM</span><span class="chart-legend"><i></i> No EBL <i></i> With EBL</span></div><svg id="expansion-chart" class="expansion-chart" viewBox="0 0 760 240" role="img" aria-label="Search expansions for baseline and EBL planning"></svg></div>
+        </div>
+        <div class="dashboard-wrap">
+          <div class="dashboard-title"><span class="eyebrow">LIVE PERFORMANCE DASHBOARD</span><span class="dashboard-updated" id="dashboard-status">Waiting for first run</span></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><span>PROBLEMS SOLVED</span><strong id="metric-problems">0</strong><small>successful planner runs</small><span class="metric-icon">▦</span></article>
+            <article class="metric-card"><span>EXPANSIONS · NO EBL</span><strong id="metric-baseline">0</strong><small>standard BFS</small><span class="metric-icon">⌕</span></article>
+            <article class="metric-card"><span>EXPANSIONS · WITH EBL</span><strong id="metric-ebl">0</strong><small>rule-guided BFS</small><span class="metric-icon">✳</span></article>
+            <article class="metric-card metric-accent"><span>NET REDUCTION</span><strong id="metric-reduction">0<span>%</span></strong><small>measured across runs</small><span class="metric-icon">↘</span></article>
+            <article class="metric-card"><span>AVG. EXECUTION TIME</span><strong id="metric-time">0<small> ms</small></strong><small>with learned rules</small><span class="metric-icon">◷</span></article>
+            <article class="metric-card"><span>LEARNED RULES</span><strong id="metric-rules">0</strong><small>persisted in knowledge base</small><span class="metric-icon">▤</span></article>
+          </div>
+          <div class="dashboard-footnote">All counts and timings are collected from planner runs in this session's local database. No performance values are simulated.</div>
+        </div>
+      </section>
+
+      <section class="tech-section section-block">
+        <div class="section-shell">
+          <div class="section-heading">
+            <div><p class="eyebrow section-kicker">07 / TECHNOLOGY</p><h2>A practical AI<br><span>learning stack.</span></h2></div>
+            <p class="section-intro">Built with approachable tools that make the planning logic inspectable and the experiments repeatable.</p>
+          </div>
+          <div class="tech-list"><span>ARTIFICIAL INTELLIGENCE</span><span>EXPLANATION-BASED LEARNING</span><span>BREADTH-FIRST SEARCH</span><span>PYTHON</span><span>FLASK</span><span>HTML · CSS · JS</span></div>
+        </div>
+      </section>
+
+      <section class="conclusion-section">
+        <div class="section-shell conclusion-inner"><p class="eyebrow"><span class="pulse-dot"></span> CONCLUSION</p><h2>Experience becomes<br><span>an advantage.</span></h2><p>By explaining successful placements and reusing the resulting rules, a planner can carry knowledge from one Blocks World task to another. This project makes that learning cycle visible—and reports the actual search work required, so efficiency is measured rather than assumed.</p><a class="button button-primary" href="#simulator">Try the planner <span>↑</span></a></div>
+        <div class="conclusion-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+      </section>
+
+      <section class="section-shell team-section section-block">
+        <div class="team-heading"><div><p class="eyebrow section-kicker">08 / PROJECT TEAM</p><h2>Built at <span>Saveetha.</span></h2></div><div class="institution-mark">SSE <i>·</i> CHENNAI</div></div>
+        <div class="team-grid">
+          <div class="team-member"><span class="member-initials">RS</span><div><b>R. Sai Kalyan Nayak</b><small>PROJECT TEAM</small></div></div>
+          <div class="team-member"><span class="member-initials">VG</span><div><b>V. Govardhan Reddy</b><small>PROJECT TEAM</small></div></div>
+          <div class="team-member"><span class="member-initials">BA</span><div><b>Bommisetti Amar</b><small>PROJECT TEAM</small></div></div>
+          <div class="team-member guide-member"><span class="member-initials">MJ</span><div><b>Dr. M Jayaprakash</b><small>PROJECT GUIDE</small></div></div>
+        </div>
+        <div class="course-line"><span>SAVEETHA SCHOOL OF ENGINEERING, CHENNAI</span><span>MLA0102 — ARTIFICIAL INTELLIGENCE AND EXPERT SYSTEMS</span></div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>BLOCKS<span class="brand-muted">.AI</span></span></a><span>LEARNING THROUGH PLANNING · 2025–26</span><a href="#home">BACK TO TOP ↑</a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
